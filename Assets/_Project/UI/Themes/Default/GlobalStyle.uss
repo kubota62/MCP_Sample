@@ -1,0 +1,83 @@
+/* Global Theme Variables - Modern Social Game Style */
+:root {
+    --color-bg-dark: #0F172A;
+    --color-card-bg: rgba(30, 41, 59, 0.85);
+    --color-accent: #38BDF8; /* Cyan */
+    --color-accent-soft: rgba(56, 189, 248, 0.2);
+    --color-secondary: #F43F5E; /* Rose */
+    --color-text-main: #F8FAFC;
+    --color-text-dim: #94A3B8;
+    
+    --radius-lg: 24px;
+    --radius-md: 12px;
+    
+    --font-base: 24px;
+    --font-title: 72px;
+}
+
+/* Base Elements */
+.screen-container {
+    flex-grow: 1;
+    background-color: var(--color-bg-dark);
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-main);
+}
+
+.title-text {
+    font-size: var(--font-title);
+    -unity-font-style: bold;
+    color: var(--color-text-main);
+    margin-bottom: 60px;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    letter-spacing: 4px;
+}
+
+.card-panel {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-lg);
+    border-width: 1px;
+    border-color: rgba(255,255,255,0.1);
+    padding: 40px;
+    align-items: center;
+    min-width: 400px;
+}
+
+/* Premium Buttons */
+.base-button {
+    width: 320px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-md);
+    border-width: 1px;
+    border-color: rgba(255,255,255,0.2);
+    font-size: var(--font-base);
+    color: var(--color-text-main);
+    margin-bottom: 16px;
+    transition-duration: 0.2s;
+    transition-property: all;
+    transition-timing-function: ease-out-back;
+}
+
+.base-button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg-dark);
+    scale: 1.05;
+    border-color: var(--color-accent);
+}
+
+.base-button:active {
+    scale: 0.95;
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+    color: var(--color-bg-dark);
+    border-width: 0;
+    -unity-font-style: bold;
+}
+
+.button-primary:hover {
+    background-color: white;
+    scale: 1.08;
+}

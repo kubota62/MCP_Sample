@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ui:Style src="project://database/Assets/_Project/UI/Themes/Default/GlobalStyle.uss" />
+    <ui:VisualElement class="screen-container">
+        <ui:Label text="RESULT" class="title-text" />
+        <ui:Label name="lbl-final-score" text="SCORE: 1000" class="title-text" style="font-size: 40px; margin-bottom: 20px;" />
+        
+        <ui:Button name="btn-retry" text="RETRY" class="base-button" />
+        <ui:Button name="btn-home" text="BACK TO HOME" class="base-button" />
+    </ui:VisualElement>
+</ui:UXML>

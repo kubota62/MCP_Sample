@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi="http://www.w3.org/2001/XMLSchema-instance"
+    engine="UnityEngine.UIElements"
+    editor-extension-mode="False"
+    no-namespace-schema-location="../../../../../UIElementsSchema/UIElements.xsd">
+    <ui:Style src="project://database/Assets/_Project/UI/Themes/Default/GlobalStyle.uss" />
+    <ui:VisualElement class="screen-container">
+        <ui:Label text="MATCH DEFENSE" class="title-text" />
+        <ui:VisualElement class="card-panel">
+            <ui:Button name="btn-start" text="START GAME" class="base-button button-primary" />
+            <ui:Button name="btn-option" text="OPTIONS" class="base-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
