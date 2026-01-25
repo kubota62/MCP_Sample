@@ -1,0 +1,14 @@
+/* Result Scene Standard Theme */
+:root {
+    --color-accent: #38BDF8;
+}
+
+.title-text {
+    color: #F8FAFC;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.score-text {
+    font-size: 48px;
+    color: var(--color-accent);
+}

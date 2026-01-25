@@ -1,0 +1,21 @@
+/* Result Scene Alternative Theme - Victory Gold */
+:root {
+    --color-accent: #FDE047;
+    --color-card-bg: rgba(45, 20, 5, 0.9);
+}
+
+.title-text {
+    color: var(--color-accent);
+    text-shadow: 0 0 20px rgba(253, 224, 71, 0.5);
+}
+
+.score-text {
+    font-size: 56px;
+    color: #FFFFFF;
+    -unity-font-style: bold;
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+    color: #2D1405;
+}

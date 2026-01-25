@@ -1,0 +1,9 @@
+/* Home Scene Alternative Theme - Dark Forest */
+:root {
+    --color-accent: #4ADE80; /* Light Green */
+    --color-card-bg: rgba(6, 78, 59, 0.9);
+}
+
+.title-text {
+    color: var(--color-accent);
+}

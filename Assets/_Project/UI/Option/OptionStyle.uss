@@ -1,0 +1,8 @@
+/* Option Scene Standard Theme */
+:root {
+    --color-accent: #38BDF8;
+}
+
+.title-text {
+    color: #F8FAFC;
+}

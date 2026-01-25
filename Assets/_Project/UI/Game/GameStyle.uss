@@ -1,0 +1,15 @@
+/* Game Scene Standard Theme */
+:root {
+    --color-accent: #38BDF8;
+}
+
+.hud-label {
+    font-size: 24px;
+    color: #F8FAFC;
+}
+
+.score-value {
+    font-size: 32px;
+    color: var(--color-accent);
+    -unity-font-style: bold;
+}

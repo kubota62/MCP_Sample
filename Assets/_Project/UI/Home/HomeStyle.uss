@@ -1,0 +1,12 @@
+/* Home Scene Standard Theme */
+:root {
+    --color-accent: #38BDF8;
+}
+
+.title-text {
+    color: #F8FAFC;
+}
+
+.card-panel {
+    border-color: rgba(255,255,255,0.1);
+}

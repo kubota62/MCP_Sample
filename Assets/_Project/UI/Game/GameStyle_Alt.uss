@@ -1,0 +1,13 @@
+/* Game Scene Alternative Theme - High Contrast */
+:root {
+    --color-accent: #F97316; /* Orange */
+    --color-card-bg: rgba(20, 20, 20, 0.95);
+}
+
+.title-text {
+    color: #FFFFFF;
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+}

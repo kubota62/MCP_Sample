@@ -1,0 +1,14 @@
+/* Title Scene Standard Theme */
+:root {
+    --color-accent: #38BDF8;
+    --color-text: #F8FAFC;
+}
+
+.title-text {
+    color: var(--color-text);
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+}

@@ -1,0 +1,12 @@
+/* Option Scene Alternative Theme - Red/Warning */
+:root {
+    --color-accent: #F43F5E; /* Rose/Red */
+}
+
+.title-text {
+    color: var(--color-accent);
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+}

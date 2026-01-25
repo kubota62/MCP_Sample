@@ -1,0 +1,21 @@
+/* Title Scene Alternative Theme - Gold/Luxury */
+:root {
+    --color-accent: #FDE047; /* Gold */
+    --color-text: #FEF9C3;
+    --color-card-bg: rgba(66, 32, 6, 0.9);
+}
+
+.title-text {
+    color: var(--color-accent);
+    text-shadow: 0 4px 15px rgba(253, 224, 71, 0.3);
+}
+
+.button-primary {
+    background-color: var(--color-accent);
+    color: #422006;
+}
+
+.card-panel {
+    background-color: var(--color-card-bg);
+    border-color: var(--color-accent);
+}
