@@ -24,7 +24,14 @@ namespace Project.Presenter
             
             // デバッグ用：3秒後にリザルトへ
             await UniTask.Delay(3000);
-            GameManager.Instance.LastGameScore = 12345;
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.LastGameScore = 12345;
+            }
+            else
+            {
+                Debug.LogWarning("[GameBootstrapper] GameManager.Instance is null!");
+            }
             await SceneLoader.LoadSceneAsync(SceneName.ResultScene);
         }
     }

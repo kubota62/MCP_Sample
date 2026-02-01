@@ -38,7 +38,7 @@ namespace Project.View
 
         protected virtual void ApplyTheme(Project.Core.Theme.ThemeType theme)
         {
-            if (_root == null) return;
+            if (this == null || _root == null) return;
 
             // 既存の動的追加されたスタイルをクリア
             if (_standardStyle != null) _root.styleSheets.Remove(_standardStyle);
