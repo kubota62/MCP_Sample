@@ -21,7 +21,6 @@ namespace Project.Puzzle.Presenter
         public async UniTask Initialize(GameHUD hud)
         {
             _hud = hud;
-            
             var root = hud.GetComponent<UIDocument>().rootVisualElement;
             var gridRoot = root.Q<VisualElement>("puzzle-grid");
 
@@ -32,8 +31,6 @@ namespace Project.Puzzle.Presenter
             _uiView.OnPieceClicked += HandleClick;
 
             RenderAll();
-
-            // 1フレーム待ってレイアウトを確定させてから再描画
             await UniTask.Yield();
             _uiView.RefreshLayout();
         }
@@ -70,46 +67,55 @@ namespace Project.Puzzle.Presenter
 
                 if (_logic.IsAdjacent(p1, p2))
                 {
-                    ProcessShift(p1, p2);
+                    ProcessShift(p1, p2).Forget();
                 }
             }
         }
 
-        private async void ProcessShift(Vector2Int p1, Vector2Int p2)
+        private async UniTaskVoid ProcessShift(Vector2Int p1, Vector2Int p2)
         {
             _isBusy = true;
 
-            // 1. スワップアニメーション
+            // 1. スワップ演出
             _logic.Swap(p1, p2);
-            _uiView.MovePiece(p1.x, p1.y, p2.x, p2.y);
-            _uiView.MovePiece(p2.x, p2.y, p1.x, p1.y);
+            _uiView.SwapPieces(p1, p2);
 
-            await UniTask.Delay(350);
+            await UniTask.Delay(400); // アニメーション待ち
 
-            // 2. マッチ判定と連鎖ループ
+            // 2. マッチ判定と連鎖
+            bool firstMatch = true;
             while (true)
             {
                 var matches = _logic.FindMatches();
-                if (!matches.Any()) break;
+                if (!matches.Any())
+                {
+                    // 最初の入れ替えでマッチしなかったら戻す
+                    if (firstMatch)
+                    {
+                        _logic.Swap(p1, p2);
+                        _uiView.SwapPieces(p1, p2);
+                        await UniTask.Delay(400);
+                    }
+                    break;
+                }
 
-                // 消去
+                firstMatch = false;
+
+                // 消去演出
                 _logic.RemovePieces(matches);
                 foreach (var m in matches) _uiView.UpdatePiece(m.x, m.y, PieceType.None);
-                
                 _hud.UpdateScore(matches.Count * 100);
-                await UniTask.Delay(300);
+                await UniTask.Delay(350);
 
-                // 落下
+                // 落下演出
                 var moves = _logic.ApplyGravity();
                 foreach (var move in moves) _uiView.MovePiece(move.from.x, move.from.y, move.to.x, move.to.y);
-                
-                await UniTask.Delay(300);
+                await UniTask.Delay(400);
 
-                // 補充
+                // 補充演出
                 var news = _logic.Refill();
                 foreach (var n in news) _uiView.UpdatePiece(n.x, n.y, _logic.GetPiece(n.x, n.y));
-                
-                await UniTask.Delay(300);
+                await UniTask.Delay(450);
             }
 
             _isBusy = false;
