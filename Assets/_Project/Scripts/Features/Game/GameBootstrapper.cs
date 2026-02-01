@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Project.Core;
 using Project.View;
+using Project.Puzzle.Presenter;
 using UnityEngine;
 
 namespace Project.Presenter
@@ -11,28 +12,24 @@ namespace Project.Presenter
 
         protected override async UniTask InitializeAsync()
         {
+            if (_view == null)
+            {
+                Debug.LogError("GameHUD is not assigned in the inspector!");
+                return;
+            }
+
             _view.Initialize();
 
-            // 仮の更新
+            // パズルの起動
+            var presenter = gameObject.AddComponent<PuzzlePresenter>();
+            await presenter.Initialize(_view);
+            
             _view.UpdateScore(0);
             _view.UpdateWave(1);
             
-            // ゲームループ開始（まだ空）
-            Debug.Log("Game Loop Started");
+            Debug.Log("Game Started with UI Puzzle System");
 
             await _view.ShowAsync();
-            
-            // デバッグ用：3秒後にリザルトへ
-            await UniTask.Delay(3000);
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.LastGameScore = 12345;
-            }
-            else
-            {
-                Debug.LogWarning("[GameBootstrapper] GameManager.Instance is null!");
-            }
-            await SceneLoader.LoadSceneAsync(SceneName.ResultScene);
         }
     }
 }

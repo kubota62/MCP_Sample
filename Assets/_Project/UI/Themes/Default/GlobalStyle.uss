@@ -18,7 +18,7 @@
 /* Base Elements */
 .screen-container {
     flex-grow: 1;
-    background-color: var(--color-bg-dark);
+    background-color: rgba(15, 23, 42, 0.4); /* Transparent to show 3D */
     align-items: center;
     justify-content: center;
     color: var(--color-text-main);

@@ -3,18 +3,21 @@
     xmlns:ui="UnityEngine.UIElements"
     xsi="http://www.w3.org/2001/XMLSchema-instance">
     <ui:Style src="project://database/Assets/_Project/UI/Themes/Default/GlobalStyle.uss" />
-    <ui:VisualElement class="screen-container" style="justify-content: flex-start;">
-        <ui:VisualElement style="flex-direction: row; width: 100%; justify-content: space-around; padding-top: 20px;">
-            <ui:Label name="lbl-score" text="SCORE: 0" class="title-text" style="font-size: 40px;" />
-            <ui:Label name="lbl-wave" text="WAVE: 1" class="title-text" style="font-size: 40px;" />
+    <ui:VisualElement class="screen-container" style="justify-content: flex-start; background-color: #0F172A; padding: 20px;">
+        <!-- ヘッダー情報 -->
+        <ui:VisualElement style="flex-direction: row; width: 100%; justify-content: space-around; height: 100px;">
+            <ui:Label name="lbl-score" text="SCORE: 0" class="title-text" style="font-size: 50px;" />
+            <ui:Label name="lbl-wave" text="WAVE: 1" class="title-text" style="font-size: 50px;" />
         </ui:VisualElement>
         
-        <ui:VisualElement name="game-area-placeholder" style="flex-grow: 1; width: 100%; align-items: center; justify-content: center;">
-            <ui:Label text="(GAME AREA)" style="color: grey;" />
+        <!-- パズル盤面コンテナ（最大限広げる） -->
+        <ui:VisualElement name="puzzle-container" style="flex-grow: 1; align-items: center; justify-content: center; width: 100%;">
+            <ui:VisualElement name="puzzle-grid" style="flex-grow: 1; aspect-ratio: 1; min-width: 300px; min-height: 300px; background-color: rgba(255,255,255,0.03); border-radius: 24px;" />
         </ui:VisualElement>
 
-        <ui:VisualElement style="height: 150px; width: 100%; background-color: rgba(0,0,0,0.5); flex-direction: row; justify-content: center; align-items: center;">
-             <ui:Label text="INVENTORY / TOWERS" style="color: white;" />
+        <!-- フッターメニュー（控えめに） -->
+        <ui:VisualElement style="height: 80px; width: 100%; border-top-width: 1px; border-top-color: rgba(255,255,255,0.1); flex-direction: row; justify-content: center; align-items: center;">
+             <ui:Label text="INVENTORY / TOWERS" style="color: #64748B; font-size: 20px;" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
